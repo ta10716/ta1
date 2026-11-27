@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
 import os
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 os.environ["PYTHONUTF8"] = "1"
 import json
 import base64
@@ -17,16 +18,16 @@ st.markdown("输入你现在的想法，我来猜猜你的心情，并为你推�
 ZHIPU_API_KEY = st.secrets.get("ZHIPU_API_KEY", os.getenv("ZHIPU_API_KEY", ""))
 
 # 读取曲库
-songs_df = pd.read_csv("data/songs.csv")
+songs_df = pd.read_csv(os.path.join(BASE_DIR, "data", "songs.csv"))
 
 # ================= 2. 虚拟形象配置 =================
 IMG_PATH = {
-    "快乐": "assets/avatar/happy.gif",
-    "悲伤": "assets/avatar/sad.png",
-    "爱": "assets/avatar/love.gif",
-    "焦虑": "assets/avatar/anxious.gif",
-    "愤怒": "assets/avatar/angry.gif",
-    "惊讶": "assets/avatar/surprise.png"
+    "快乐": os.path.join(BASE_DIR, "assets", "avatar", "happy.gif"),
+    "悲伤": os.path.join(BASE_DIR, "assets", "avatar", "sad.png"),
+    "爱": os.path.join(BASE_DIR, "assets", "avatar", "love.gif"),
+    "焦虑": os.path.join(BASE_DIR, "assets", "avatar", "anxious.gif"),
+    "愤怒": os.path.join(BASE_DIR, "assets", "avatar", "angry.gif"),
+    "惊讶": os.path.join(BASE_DIR, "assets", "avatar", "surprise.png")
 }
 EMOJI_AVATAR = {
     "快乐": "😄", "悲伤": "😢", "爱": "❤️", "焦虑": "😰", "愤怒": "😡", "惊讶": "😲"
