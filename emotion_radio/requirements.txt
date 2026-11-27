@@ -1,0 +1,9 @@
+streamlit
+pandas
+scikit-learn
+jieba
+joblib
+zhipuai
+matplotlib
+seaborn
+openai
