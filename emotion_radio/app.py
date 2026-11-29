@@ -111,7 +111,11 @@ st.info("💡 小提示：如果您使用的是手机，可以点击左上角的
 import base64
 
 # 读取透明图片并转为 base64
-with open("assets/nailong.png", "rb") as f:
+import os
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+img_path = os.path.join(BASE_DIR, "assets", "nailong.png")
+
+with open(img_path, "rb") as f:
     img_bytes = f.read()
 img_base64 = base64.b64encode(img_bytes).decode()
 
